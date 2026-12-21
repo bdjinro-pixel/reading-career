@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>질문하는 독서, 확장하는 진로 | 리딩 투 커리어(Reading to Career) 200 (학생용)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-light: #eff6ff;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #4f46e5 100%);
+    color: #fff;
+    padding: 34px 20px 26px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  header .byline {
+    font-size: 0.95rem;
+    font-weight: 700;
+    opacity: 0.95;
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+  }
+  header p {
+    font-size: 0.96rem;
+    opacity: 0.9;
+    max-width: 680px;
+    margin: 0 auto 18px;
+  }
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.16);
+    backdrop-filter: blur(6px);
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 22px 18px 60px;
+  }
+  .student-bar {
+    background: var(--surface);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .student-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    flex: 1 1 360px;
+  }
+  .student-inputs label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+  .student-inputs input {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.9rem;
+    width: 130px;
+    outline: none;
+  }
+  .student-inputs input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  .export-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn-excel {
+    background: #15803d;
+    color: #fff;
+    border-color: #15803d;
+  }
+  .btn-excel:hover { background: #166534; }
+  .btn-json {
+    background: #1e3a8a;
+    color: #fff;
+    border-color: #1e3a8a;
+  }
+  .btn-json:hover { background: #1d4ed8; }
+
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1 1 260px;
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  .select-filter {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.9rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { background: #f1f5f9; }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .result-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 24px 20px;
+  }
+  .book-card {
+    background: var(--surface);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15,23,42,0.05);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(15,23,42,0.12);
+  }
+  .book-stage {
+    background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+    padding: 18px 22px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    position: relative;
+  }
+  .book-stage::after {
+    content: '';
+    position: absolute;
+    left: 10px; right: 10px; bottom: 0;
+    height: 6px;
+    background: linear-gradient(180deg, rgba(15,23,42,0.04), rgba(15,23,42,0.12));
+  }
+  .book-cover {
+    width: 100%;
+    max-width: 162px;
+    aspect-ratio: 1 / 1.44;
+    padding: 14px 12px 10px 18px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    border-radius: 2px 6px 6px 2px;
+    box-shadow:
+      -2px 0 3px rgba(0,0,0,0.08),
+      4px 6px 14px rgba(15,23,42,0.28),
+      inset 0 0 0 1px rgba(255,255,255,0.16);
+    overflow: hidden;
+    transition: transform 0.2s ease;
+  }
+  .book-card:hover .book-cover {
+    transform: perspective(600px) rotateY(-5deg);
+  }
+  /* 책등(Spine) 입체 음영 */
+  .book-cover::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 12px;
+    background: linear-gradient(90deg,
+      rgba(0,0,0,0.34) 0%,
+      rgba(0,0,0,0.14) 35%,
+      rgba(255,255,255,0.18) 65%,
+      rgba(0,0,0,0.08) 100%);
+    z-index: 3;
+    pointer-events: none;
+  }
+  /* 종이/양장 질감 오버레이 */
+  .book-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px),
+      radial-gradient(circle at 80% 15%, rgba(255,255,255,0.14), transparent 55%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  /* 4가지 출판사 표지 레이아웃 스타일 */
+  .cover-style-classic {
+    text-align: center;
+    font-family: 'Noto Serif KR', 'Gowun Batang', Georgia, serif;
+  }
+  .cover-style-classic .cover-frame {
+    position: absolute;
+    inset: 8px 8px 34px 16px;
+    border: 1px solid rgba(255,255,255,0.38);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .cover-style-editorial {
+    text-align: left;
+    font-family: 'Pretendard', -apple-system, 'Malgun Gothic', sans-serif;
+  }
+  .cover-style-editorial .cover-title {
+    border-left: 3px solid rgba(255,255,255,0.85);
+    padding-left: 8px;
+  }
+  .cover-style-minimal {
+    text-align: center;
+    font-family: 'Gowun Batang', 'Noto Serif KR', Georgia, serif;
+  }
+  .cover-style-minimal .cover-inner {
+    background: rgba(255,255,255,0.92);
+    color: #1e293b;
+    padding: 12px 8px;
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    margin: auto 0;
+  }
+  .cover-style-minimal .cover-author {
+    color: #475569;
+    margin-top: 6px;
+  }
+  .cover-style-modern {
+    text-align: left;
+    font-family: 'Pretendard', -apple-system, 'Malgun Gothic', sans-serif;
+  }
+  .cover-style-modern .cover-deco {
+    width: 28px;
+    height: 3px;
+    background: rgba(255,255,255,0.9);
+    margin-bottom: 6px;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    z-index: 4;
+  }
+  .publisher-mark {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
+    text-transform: uppercase;
+  }
+  .badge {
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(4px);
+    z-index: 4;
+  }
+  .badge-new {
+    background: #fbbf24;
+    color: #78350f;
+  }
+  .cover-main {
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: auto 0;
+  }
+  .cover-title {
+    font-size: 0.98rem;
+    font-weight: 800;
+    line-height: 1.32;
+    word-break: keep-all;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.18);
+  }
+  .cover-style-minimal .cover-title { text-shadow: none; }
+  .cover-author {
+    font-size: 0.72rem;
+    opacity: 0.92;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+  }
+  /* 책 띠지(Obi) */
+  .cover-obi {
+    position: relative;
+    margin: 6px -12px -10px -18px;
+    padding: 5px 10px 6px 18px;
+    background: rgba(255,255,255,0.95);
+    color: #0f172a;
+    font-size: 0.66rem;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 4;
+    border-top: 2px solid rgba(0,0,0,0.08);
+    font-family: 'Pretendard', -apple-system, 'Malgun Gothic', sans-serif;
+  }
+  .cover-obi .obi-new {
+    color: #b45309;
+    font-weight: 900;
+  }
+  .cover-obi .obi-genre {
+    color: #475569;
+    font-weight: 700;
+  }
+  .card-body {
+    padding: 13px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .card-cat {
+    font-size: 0.75rem;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .card-job {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .status-dot {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.73rem;
+  }
+  .st-before { background: #f1f5f9; color: #475569; }
+  .st-reading { background: #dbeafe; color: #1d4ed8; }
+  .st-done { background: #dcfce7; color: #15803d; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.22);
+    animation: pop 0.18s ease-out;
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .modal-header {
+    padding: 24px 24px 20px;
+    color: #fff;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: rgba(255,255,255,0.22);
+    border: none;
+    color: #fff;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.35); }
+  .modal-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin: 10px 0 4px;
+    padding-right: 36px;
+  }
+  .modal-author { font-size: 0.95rem; opacity: 0.92; }
+  .modal-content {
+    padding: 22px 24px 26px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .info-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .info-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .info-text {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .status-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .st-btn {
+    flex: 1;
+    min-width: 90px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .st-btn.active-before { background: #475569; color: #fff; border-color: #475569; }
+  .st-btn.active-reading { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .st-btn.active-done { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .memo-area {
+    width: 100%;
+    min-height: 92px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: vertical;
+  }
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.45rem; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .book-cover { height: 135px; padding: 12px; }
+    .cover-title { font-size: 0.96rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>질문하는 독서, 확장하는 진로</h1>
+  <div class="subtitle-main" style="font-size:1.12rem; font-weight:700; opacity:0.96; margin-bottom:6px; letter-spacing:-0.01em;">리딩 투 커리어(Reading to Career) 200</div>
+  <div class="byline">BY 분당고 진로 전수정</div>
+  <p>소설 120권 + 에세이 80권으로 만나는 계열별 직업·진로 탐색 서가<br>학번과 이름을 입력하고 책을 클릭해 독서 상태 및 나만의 탐구 주제를 기록하세요.</p>
+  <div class="stats-bar">
+    <div class="stat-pill">전체 200권</div>
+    <div class="stat-pill">소설 120권 · 에세이 80권</div>
+    <div class="stat-pill">6개 진로 계열</div>
+    <div class="stat-pill" id="progressPill">완독 0 / 200권</div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 학생 정보 및 교사 제출 바 -->
+  <div class="student-bar">
+    <div class="student-inputs">
+      <label for="studentIdInput">학번</label>
+      <input type="text" id="studentIdInput" placeholder="예: 10101">
+      <label for="studentNameInput">이름</label>
+      <input type="text" id="studentNameInput" placeholder="예: 홍길동">
+      <span style="font-size:0.8rem; color:var(--muted);">※ 기록 작성 시 자동 포함됩니다.</span>
+    </div>
+    <div class="export-btns">
+      <button class="btn btn-excel" onclick="exportStudentCSV()">📤 제출용 CSV 저장</button>
+      <button class="btn btn-json" onclick="exportStudentJSON()">📤 제출용 JSON 저장</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="도서명, 저자, 주인공 직업, 탐색포인트 키워드 검색...">
+      <select id="genreFilter" class="select-filter">
+        <option value="all">장르: 전체</option>
+        <option value="소설">소설 (120)</option>
+        <option value="에세이">에세이 (80)</option>
+      </select>
+      <select id="statusFilter" class="select-filter">
+        <option value="all">상태: 전체</option>
+        <option value="읽기 전">읽기 전</option>
+        <option value="읽는 중">읽는 중</option>
+        <option value="완독">완독</option>
+      </select>
+    </div>
+    <div class="tabs" id="categoryTabs"></div>
+  </div>
+
+  <div class="result-info">
+    <span id="resultCount">총 200권 표시 중</span>
+    <span style="font-size:0.8rem;">※ 독서 상태와 메모는 현재 브라우저에 자동 저장되며, [제출용 CSV/JSON 저장]으로 선생님께 제출할 수 있습니다.</span>
+  </div>
+
+  <div class="grid" id="bookGrid"></div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header" id="modalHeader">
+      <button class="modal-close" id="modalClose" aria-label="닫기">&times;</button>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;" id="modalBadges"></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-author" id="modalAuthor"></div>
+    </div>
+    <div class="modal-content">
+      <div class="info-box">
+        <div class="info-label">진로 계열</div>
+        <div class="info-text" id="modalCategory"></div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">주인공 직업 / 현직자 분야</div>
+        <div class="info-text" id="modalJob"></div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">핵심 소개 및 진로 탐색포인트</div>
+        <div class="info-text" id="modalPoint"></div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">나의 독서 상태</div>
+        <div class="status-btns" id="statusBtns">
+          <button class="st-btn" data-status="읽기 전">읽기 전</button>
+          <button class="st-btn" data-status="읽는 중">읽는 중</button>
+          <button class="st-btn" data-status="완독">완독</button>
+        </div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">나만의 탐구 주제 / 독서 메모 (자동 저장)</div>
+        <textarea id="modalMemo" class="memo-area" placeholder="이 책과 연결해 보고 싶은 탐구 주제, 궁금한 점, 느낀 점을 적어보세요..."></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BOOKS = [{"id": 1, "title": "아몬드", "author": "손원평", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9791198363510", "job": "감정 표현 불능증 고등학생('선윤재') (※ 어머니·할머니: 헌책방 운영자)", "point": "뇌의 편도체 이상 설정을 통해 뇌과학, 정신의학, 임상심리학의 기초와 공감 능력을 탐구"}, {"id": 2, "title": "지구 끝의 온실", "author": "김초엽", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9791191824001", "job": "생태 복원 연구원('아영')", "point": "멸망 이후 식물과 미세 먼지('더스트')를 연구해 생태계를 되살리는 과정을 통해 환경공학, 생태학, 식물학 연구원의 사명 탐색"}, {"id": 3, "title": "긴긴밤", "author": "루리", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788954677158", "job": "흰바위코뿔소('노든')와 펭귄('치쿠', '윔보', 어린 펭귄)", "point": "멸종위기 코뿔소와 펭귄들이 서로를 의지하며 바다를 찾아가는 연대와 우정의 서사를 통해 생명 존중, 야생동물 보전 및 생태 윤리의 가치 탐색"}, {"id": 4, "title": "프랑켄슈타인", "author": "메리 W. 셸리", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788932925868", "job": "자연철학자·생명과학 연구자('빅터 프랑켄슈타인')", "point": "생명을 창조하는 과학 기술의 한계와 연구자가 자신의 발명품에 대해 져야 할 바이오에식스(생명윤리, bioethics) 및 과학자의 책임 성찰"}, {"id": 5, "title": "내 심장을 쏴라", "author": "정유정", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788956603285", "job": "정신병원 수감 청년('이승민', '류수명') 및 의료진", "point": "폐쇄된 정신병원을 탈출하려는 두 청년의 서사를 통해 정신건강의학과, 간호학, 임상심리학 및 환자의 인권·자유 의지 탐구"}, {"id": 6, "title": "페스트", "author": "알베르 카뮈", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788932925936", "job": "내과 의사('베르나르 리유')", "point": "전염병으로 봉쇄된 도시에서 묵묵히 환자를 돌보는 의사를 통해 공중보건, 감염내과 전문의, 재난 대응 의료인의 직업적 소명 성찰"}, {"id": 7, "title": "고양이를 처방해 드립니다 1", "author": "이시다 쇼", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9791130648422", "job": "클리닉 의사('니케') 및 간호사('치토세')", "point": "약물 대신 고양이를 처방하며 환자의 심리적 트라우마를 치유하는 과정을 통해 정신건강의학과, 동물매개치료(AAT), 심리상담의 접점 탐색"}, {"id": 8, "title": "나무를 심은 사람", "author": "장 지오노", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788974430702", "job": "양치기이자 조림가('엘제아르 부피에')", "point": "황무지에 수십 년간 묵묵히 도토리를 심어 숲을 일군 인물을 통해 산림자원학, 조경학, 지속가능한 환경 보전 활동가의 가치 탐색"}, {"id": 9, "title": "보건교사 안은영", "author": "정세랑", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788937479953", "job": "고등학교 보건교사('안은영') 및 한문교사('홍인표')", "point": "학생들의 심신 건강을 돌보는 보건교사의 헌신적 일상을 통해 간호학, 보건교육, 학교 보건 시스템 및 청소년 심리 케어 탐색"}, {"id": 10, "title": "나를 보내지 마", "author": "가즈오 이시구로", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788937444371", "job": "간병인('캐시 H') 및 클론 기증자들", "point": "장기 이식을 목적으로 복제된 인간의 시선을 통해 생명공학 기술의 윤리적 한계, 바이오 에식스(생명윤리), 간호·돌봄 노동의 가치 성찰"}, {"id": 11, "title": "닥터 도티의 삶을 바꾸는 마술가게", "author": "제임스 도티", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788925560656", "job": "신경외과 의사('제임스 도티')", "point": "불우한 어린 시절을 딛고 신경외과 의사가 된 실화 바탕의 서사를 통해 의학, 뇌과학, 연민과 공감 기반 의료인의 자세 탐색"}, {"id": 12, "title": "종의 기원", "author": "정유정", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788956609959", "job": "사이코패스 성향 주인공과 신경정신과 의사(이모)", "point": "유전적 기질과 환경적 요인의 충돌을 추적하며 뇌과학, 정신의학, 행동유전학 및 범죄심리학의 접점 탐색"}, {"id": 13, "title": "내 심장을 쏴라", "author": "정유정", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9791167376275", "job": "정신병원 환자('이승민', '류수명') 및 간호사·정신과 의료진", "point": "폐쇄된 정신병원을 탈출하려는 두 청년의 서사를 통해 정신건강의학과, 간호학, 임상심리학 및 환자의 인권·자유 의지 탐구"}, {"id": 14, "title": "눈먼 자들의 도시", "author": "주제 사라마구", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788954605526", "job": "안과 의사 및 의사의 아내", "point": "집단 실명이라는 전염병 재난 속에서 공중보건, 재난 대응, 의료 윤리와 인간 존엄성을 성찰"}, {"id": 15, "title": "파도가 바다의 일이라면", "author": "김연수", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788954637800", "job": "해외 입양인 및 유전자·가족사 추적자", "point": "기억과 정체성을 복원하는 서사를 통해 가족상담, 아동복지, 인간 발달 심리학에 대한 이해 확장"}, {"id": 16, "title": "그린 마일", "author": "스티븐 킹", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9791170527466", "job": "교도소 간수 및 치유 능력을 지닌 사형수", "point": "생명과 죽음, 공감과 치유의 윤리를 통해 간호·돌봄의 정신과 교정복지 현장의 인간 존엄성 고찰"}, {"id": 17, "title": "살인자의 건강법", "author": "아멜리 노통브", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9791193001462", "job": "노벨문학상 수상 작가(허구 인물) 및 취재 기자들", "point": "질병과 노화, 삶과 죽음의 경계를 탐구하는 대화를 통해 의철학, 노인의학 및 환자와의 커뮤니케이션 이해"}, {"id": 18, "title": "해피 버스데이", "author": "아오키 가즈오", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788970752105", "job": "가정폭력 피해 아동('아스카') 및 학교 교사·가족 상담가", "point": "사랑받지 못하고 자란 아이가 상처를 딛고 성장하는 과정을 통해 아동심리상담, 정신건강사회복지, 학교 안전망의 역할 성찰"}, {"id": 19, "title": "파라다이스", "author": "토니 모리슨", "category": "1. 의학·보건·생명·환경", "genre": "소설", "isbn": "9788975272325", "job": "약초·식물 치유사 및 공동체 여성들", "point": "흑인 여성 공동체를 둘러싼 인종·젠더·공동체 폭력과 화해의 서사를 통해 사회학, 인권, 다문화·공동체 회복의 가치 성찰"}, {"id": 20, "title": "숨결이 바람 될 때", "author": "폴 칼라니티", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9788965961956", "job": "신경외과 의사", "point": "최고를 향해 달려가던 의사가 말기 암 환자가 되면서 겪는 삶과 죽음의 경계를 통해 의사의 직업적 소명, 의료 윤리, 환자 중심 치료 성찰"}, {"id": 21, "title": "수의사라서 행복한 수의사", "author": "김희진", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9791191299502", "job": "수의사 (저자 김희진의 임상 현장 경험)", "point": "수의사의 자질과 진학 준비, 동물병원 진료와 다양한 수의사의 역할을 살펴보며 수의학·동물보건·동물복지 분야의 실제 업무와 직업윤리 탐색"}, {"id": 22, "title": "나는 그림으로 생각한다", "author": "템플 그랜딘", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9788990220479", "job": "동물학자이자 축산설비 디자이너", "point": "자폐 스펙트럼을 가진 저자가 자신만의 시각적 사고방식을 강점으로 삼아 동물 행동학을 연구한 생애를 통해 동물자원학, 특수교육, 강점 기반 진로 설계 탐색"}, {"id": 23, "title": "만약은 없다", "author": "남궁인", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9788954641500", "job": "응급의학과 전문의", "point": "생과 사가 교차하는 대학병원 응급실의 긴박한 기록을 통해 응급의료 시스템, 중증외상센터의 현실, 의료인이 겪는 심리적 압박과 사명감 체감"}, {"id": 24, "title": "당신이 옳다", "author": "정혜신", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9788965746669", "job": "정신건강의학과 전문의 (심리 치유 활동가)", "point": "병원 진료실을 넘어 재난 피해자와 사회적 약자의 곁에서 '적정 심리학'을 실천한 기록을 통해 정신의학, 임상심리학, 상담학, 사회복지의 본질 탐색"}, {"id": 25, "title": "생명이 있는 것은 다 아름답다", "author": "최재천", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9788958722007", "job": "동물행동학자·생태학자 (이화여대 석좌교수)", "point": "동물의 행동과 생태계를 관찰하며 생명의 가치를 전하는 에세이를 통해 생물학, 생태학, 환경보전 연구자의 시선과 생명 존중 태도 탐색"}, {"id": 26, "title": "간호사라서 다행이야", "author": "김리연", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9791190136266", "job": "대학병원·해외 병원 간호사", "point": "국내 중환자실부터 미국 병원까지 현장을 누빈 간호사의 기록을 통해 임상 간호사의 전문성, 응급 대처 역량, 글로벌 의료 인력의 삶 탐색"}, {"id": 27, "title": "정재훈의 생각하는 식탁", "author": "정재훈", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9788977661738", "job": "약사 (약학 정보 전문가)", "point": "약물의 작용 원리와 오남용 위험을 알기 쉽게 풀어내는 약사의 시각을 통해 약학, 신약 개발 연구, 의약품 안전 관리의 중요성 이해"}, {"id": 28, "title": "골든아워 1", "author": "이국종", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9788965962823", "job": "중증외상센터 외과 전문의", "point": "닥터헬기 운항과 응급 외상 수술의 처절한 기록을 통해 응급의학, 중증외상 의료 시스템, 공공보건 정책의 과제 체감"}, {"id": 29, "title": "인수공통 모든 전염병의 열쇠", "author": "데이비드 쾀멘", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9791187313144", "job": "과학·의학 전문 논픽션 작가 및 역학 조사관", "point": "바이러스의 생태계 이동과 인수공통감염병을 추적하며 감염학, 역학조사관, 공중보건 위기 대응 체계 탐구"}, {"id": 30, "title": "두 번째 지구는 없다", "author": "타일러 라쉬", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9788925556253", "job": "방송인 겸 WWF(세계자연기금) 홍보대사", "point": "기후 위기와 탄소 중립을 일상의 언어로 풀어내어 환경공학, 기후정책, 지속가능발전(ESG) 전문가의 실천 방향 탐색"}, {"id": 31, "title": "침묵의 봄", "author": "레이첼 카슨", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9788962632729", "job": "해양생물학자·환경운동가", "point": "살충제 남용의 위험을 과학적으로 고발한 고전을 통해 환경독성학, 생태학, 환경 저널리즘의 사회적 파급력 탐구"}, {"id": 32, "title": "아픔이 길이 되려면", "author": "김승섭", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9788962621952", "job": "보건학자·사회역학 연구자", "point": "차별과 노동 환경이 개인의 건강에 미치는 영향을 데이터로 입증하며 예방의학, 보건정책, 사회역학의 역할 이해"}, {"id": 33, "title": "느리게 나이 드는 습관", "author": "정희원", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9791193080146", "job": "노년내과 전문의", "point": "초고령사회에서 건강 수명을 늘리는 의학적 근거를 통해 노인의학, 재활의학, 헬스케어 산업의 미래 비전 탐색"}, {"id": 34, "title": "정신과 의사의 서재", "author": "하지현", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9791191056297", "job": "정신건강의학과 전문의 (대학 교수)", "point": "현대인의 마음 건강을 책과 진료 경험으로 풀어내며 정신의학, 심리상담, 인간 행동 이해의 깊이 확장"}, {"id": 35, "title": "어떤 죽음이 삶에게 말했다", "author": "김범석", "category": "1. 의학·보건·생명·환경", "genre": "에세이", "isbn": "9788965964230", "job": "서울대병원 종양내과 전문의", "point": "암 환자의 진단과 치료, 마지막 시간을 함께하는 의료진의 기록을 통해 종양내과학, 완화의료, 환자 중심 커뮤니케이션 및 의료 사회복지 탐색"}, {"id": 36, "title": "마션", "author": "앤디 위어", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788925588650", "job": "식물학자이자 기계공학자(우주비행사 '마크 와트니')", "point": "화성 조난 상황에서 식물학·화학·물리학 지식을 총동원해 생존하는 과정을 통해 항공우주공학 및 이공계 융합 문제 해결력 탐색"}, {"id": 37, "title": "천 개의 파랑", "author": "천선란", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9791190090261", "job": "휴머노이드 기수('콜리')와 로봇 수리 공학도('연재')", "point": "로봇 공학, 인공지능(AI) 윤리, 배리어프리(무장애) 기술 설계 등 인간과 기술이 공존하는 미래 공학자의 시선 탐색"}, {"id": 38, "title": "파견자들", "author": "김초엽", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9791191587524", "job": "지하 도시에서 지상으로 나가는 생태 탐사자('파견자')", "point": "균류(곰팡이)로 뒤덮인 지상을 조사하는 탐사자들의 임무를 통해 생물학, 미생물학, 특수 환경 탐사 연구원의 자세 탐색"}, {"id": 39, "title": "우리가 빛의 속도로 갈 수 없다면", "author": "김초엽", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9791190090018", "job": "우주 생물학자, 양자역학 연구원, 수화 통역사 등", "point": "단편마다 등장하는 각기 다른 과학자들의 연구 일상을 통해 기초과학 연구의 가치와 과학 기술의 사회적 영향 탐구"}, {"id": 40, "title": "프로젝트 헤일메리", "author": "앤디 위어", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788925588735", "job": "중학교 과학 교사 출신 우주 생물학 연구원('라일랜드 그레이스')", "point": "태양의 에너지를 갉아먹는 외계 미생물의 비밀을 풀기 위해 가설을 세우고 실험을 설계하는 과학적 탐구 방법론 탐색"}, {"id": 41, "title": "클라라와 태양", "author": "가즈오 이시구로", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788937417566", "job": "인공지능 로봇('AF: 인공 친구') 및 로봇 공학 연구자", "point": "인간을 관찰하고 돌보도록 설계된 AI의 시선을 통해 인공지능 개발, 인간-컴퓨터 상호작용(HCI), 로봇 철학 고민"}, {"id": 42, "title": "1984", "author": "조지 오웰", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788932925899", "job": "진리부 기록국 공무원(역사 기록 수정 담당자 '윈스턴 스미스')", "point": "빅브라더의 감시 체제 속에서 데이터와 기록을 조작하는 업무를 통해 정보 보안, 데이터 윤리, 미디어 리터러시의 중요성 탐색"}, {"id": 43, "title": "모모", "author": "미하엘 엔데", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788949139999", "job": "시간 저축은행 에이전트('회색 신사들') 및 경청가('모모')", "point": "효율성과 시간 절약만을 강요하는 현대 시스템에 맞서 진정한 상담가·커뮤니케이션 전문가·인간 중심 설계의 의미 탐색"}, {"id": 44, "title": "뉴로맨서", "author": "윌리엄 깁슨", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788982738852", "job": "사이버스페이스 해커('케이스') 및 인공지능('윈터뮤트')", "point": "가상현실(메타버스)과 네트워크 보안의 개념을 탄생시킨 SF 고전을 통해 정보보안(화이트해커), 사이버 윤리, AI 시스템 설계 탐색"}, {"id": 45, "title": "솔라리스", "author": "스타니스와프 렘", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788932915029", "job": "심리학자·우주 탐사 과학자('크리스 켈빈')", "point": "미지의 외계 행성 '솔라리스'를 연구하며 과학적 인식의 한계와 우주 탐사 과학자의 윤리 탐색"}, {"id": 46, "title": "앤디 위어의 아르테미스", "author": "앤디 위어", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788925562599", "job": "달 도시 짐꾼이자 밀수업자('재즈 바샤라')", "point": "달 기지의 경제 구조와 유지보수 기술(용접공 아버지 등) 속에서 살아가는 주인공을 통해 우주건축·항공우주공학 실무 및 우주 경제 상상"}, {"id": 47, "title": "멋진 신세계", "author": "올더스 헉슬리", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788973814725", "job": "유전자 조작·부화 관리국 통제관", "point": "유전공학으로 인간을 계급화하는 미래 사회를 통해 생명공학·바이오 기술의 윤리적 기준과 과학자의 사회적 책임 탐색"}, {"id": 48, "title": "아이, 로봇", "author": "아이작 아시모프", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9791170528456", "job": "로봇 심리학자('수잔 캘빈')", "point": "로봇공학 3원칙의 허점을 추적하는 과정을 통해 인공지능(AI) 윤리, 자율주행·로봇 안전 설계, 알고리즘 검증 탐구"}, {"id": 49, "title": "안드로이드는 전기양의 꿈을 꾸는가?", "author": "필립 K. 딕", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788993094435", "job": "현상금 사냥꾼 및 안드로이드 개발사 연구원", "point": "인간과 AI의 경계가 흐려진 세계를 통해 인공지능 철학, 뇌-컴퓨터 인터페이스(BCI), 로봇공학 윤리 성찰"}, {"id": 50, "title": "콘택트", "author": "칼 세이건", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788983710918 / 9788983710925", "job": "전파천문학자('엘리 애로웨이')", "point": "외계 지적 생명체 탐사(SETI) 프로젝트의 연구 과정과 국제 협력을 통해 천문우주학, 전파공학, 기초과학 연구자의 집념 체험"}, {"id": 51, "title": "용의자 X의 헌신", "author": "히가시노 게이고", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788990982704", "job": "고등학교 수학 교사 겸 천재 수학자('이시가미 데쓰야') 및 물리학자('유카와 마나부')", "point": "수학적 논리와 물리학적 추론이 맞부딪히는 과정을 통해 순수수학, 응용수학, 물리학 연구자의 분석적 사고력 탐색"}, {"id": 52, "title": "디지털 포트리스", "author": "댄 브라운", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788983923592", "job": "암호해독가('수잔 플레처') 및 정보국 분석관", "point": "초고난도 암호 알고리즘과 국가 사이버 보안을 둘러싼 추격을 통해 정보보안학, 암호학, 화이트해커 직무 탐색"}, {"id": 53, "title": "타임머신", "author": "허버트 조지 웰스", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788937461583", "job": "과학자·발명가('시간 여행자')", "point": "시간 이동 장치를 발명한 과학자의 여정을 통해 물리학, 공학, 과학 기술의 사회적 영향과 미래학 탐구"}, {"id": 54, "title": "노랜드", "author": "천선란", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9791160404944", "job": "재난 이후 데이터·기계 엔지니어", "point": "기후 위기와 기술 붕괴 속에서 인간을 지키는 공학 기술을 통해 에너지공학, 재난 대응 시스템, 지속가능한 기술 설계 고민"}, {"id": 55, "title": "엔더의 게임", "author": "오슨 스콧 카드", "category": "2. 자연과학·공학·IT·데이터", "genre": "소설", "isbn": "9788997023189", "job": "우주 전략 시뮬레이션 설계자 및 생도", "point": "복합 시스템 시뮬레이션과 전략적 데이터 분석을 통해 시스템공학, 게임AI, 국방·항공우주 소프트웨어 탐색"}, {"id": 56, "title": "다윈의 식탁", "author": "장대익", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9788956603902", "job": "진화생물학자 (과학학 교수)", "point": "진화론을 둘러싼 과학자들의 논쟁을 생생하게 풀어내며 생명과학, 진화생물학, 과학적 가설 검증과 논리적 사고력 탐색"}, {"id": 57, "title": "김상욱의 과학공부", "author": "김상욱", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9788962621488", "job": "물리학자 (대학 교수)", "point": "물리학자가 세상을 바라보는 논리적 시선과 연구자로서의 일상을 통해 기초과학(물리학) 연구자의 사고방식과 과학 커뮤니케이션 이해"}, {"id": 58, "title": "수학이 필요한 순간", "author": "김민형", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9791186560785", "job": "수학자 (옥스퍼드대·워릭대 교수)", "point": "논리적 사고와 수학적 모델링으로 불확실한 세상을 해석하는 과정을 통해 순수·응용수학, 데이터 과학 및 합리적 의사결정 역량 탐색"}, {"id": 59, "title": "프로그래머로 사는 법", "author": "샘 라이트스톤", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9788979149623", "job": "소프트웨어 엔지니어·IT 개발자", "point": "코딩 실력만큼이나 중요한 동료와의 협업, 기술 문서 작성, 끊임없는 신기술 학습 등 컴퓨터공학, 소프트웨어 개발자, IT 서비스 기획자의 성장 과정 탐색"}, {"id": 60, "title": "천문학자는 별을 보지 않는다", "author": "심채경", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9788954677257", "job": "행성과학자 (천문연구원 연구원)", "point": "망원경 대신 컴퓨터 모니터 앞에서 데이터를 분석하며 달과 행성을 연구하는 현대 천문학자의 일상을 통해 천문우주학, 지구과학, 국가 연구기관 연구원 탐색"}, {"id": 61, "title": "모두 거짓말을 한다", "author": "세스 스티븐스 다비도위츠", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9791140701919", "job": "데이터 과학자 (전 구글 데이터 사이언티스트)", "point": "검색 데이터와 빅데이터 분석을 통해 인간 심리와 사회 현상을 읽어내는 과정을 통해 데이터 사이언스, 통계학, AI 알고리즘 기획 탐색"}, {"id": 62, "title": "로봇정신", "author": "한재권", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9791195478002", "job": "로봇공학자 (대학 교수·휴머노이드 개발자)", "point": "로봇공학자가 로봇 개발을 넘어 로봇이 바꿀 사회와 인간-로봇 공존의 조건을 고민한 책으로, 로봇공학·기계공학뿐 아니라 기술윤리와 미래 사회의 변화를 탐색"}, {"id": 63, "title": "코스모스", "author": "칼 세이건", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9791124336083", "job": "천체물리학자·우주과학자", "point": "우주의 기원과 과학적 사고법을 웅장하게 조망하며 천문학, 물리학, 우주공학 연구자의 지적 호기심과 과학 대중화 탐색"}, {"id": 64, "title": "이기적 유전자", "author": "리처드 도킨스", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9788932473901", "job": "진화생물학자 (옥스퍼드대 교수)", "point": "유전자 중심의 진화론을 통해 생명과학, 유전공학, 생물정보학의 핵심 이론과 논리적 가설 검증 과정 탐구"}, {"id": 65, "title": "정재승의 과학 콘서트", "author": "정재승", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9791190030540", "job": "뇌과학자·물리학자 (KAIST 교수)", "point": "복잡계 물리학과 뇌과학으로 사회 현상을 해석하며 융합과학, 뇌공학, 과학 커뮤니케이터의 시각 탐색"}, {"id": 66, "title": "틀리지 않는 법", "author": "조던 엘렌버그", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9788932917658", "job": "수학자 (위스콘신대 교수)", "point": "수학적 사고가 선거, 복권, 투자, 통계 오류를 어떻게 간파하는지 보여주며 통계학, 데이터 사이언스, 응용수학 역량 탐색"}, {"id": 67, "title": "AI 2041", "author": "리카이푸·천추판", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9791157846405", "job": "인공지능(AI) 과학자·전 구글 차이나 사장", "point": "AI 기술이 의료·교육·노동·금융을 바꾸는 10가지 시나리오를 통해 인공지능 공학, AI 윤리, 미래 기술 전략 탐구"}, {"id": 68, "title": "개발자의 글쓰기", "author": "김철수", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9791158391744", "job": "소프트웨어 엔지니어·테크니컬 라이터", "point": "코드만큼 중요한 기술 문서 작성, 협업 소통, 문제 정의 방식을 통해 컴퓨터공학, 소프트웨어 개발자, IT 서비스 기획 역량 탐색"}, {"id": 69, "title": "김상욱의 떨림과 울림", "author": "김상욱", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9788962622508", "job": "물리학자 (경희대 교수)", "point": "양자역학부터 우주까지 물리학자의 시선으로 세상을 해석하며 기초과학 연구자의 탐구 태도와 인문·과학 융합 사고 체험"}, {"id": 70, "title": "총, 균, 쇠", "author": "재레드 다이아몬드", "category": "2. 자연과학·공학·IT·데이터", "genre": "에세이", "isbn": "9788970128856", "job": "생물지리학자·진화생물학자", "point": "환경·지리·생물·기술의 상호작용으로 인류 문명을 분석하며 과학적 거시 사고, 환경지리학, 데이터 기반 역사 해석 탐색"}, {"id": 71, "title": "화씨 451", "author": "레이 브래드버리", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788982739088", "job": "방화수(책을 불태우는 공무원 '가이 몬태그')", "point": "검열과 지식 통제가 지배하는 디스토피아 속에서 인간성과 비판적 사고를 지키려는 과정을 통해 표현의 자유, 미디어 리터러시, 위기관리 의식 성찰"}, {"id": 72, "title": "미스 함무라비", "author": "문유석", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788954643535", "job": "민사합의부 판사('박차오름', '임바른')", "point": "실제 재판 절차와 판사의 고뇌를 사실적으로 그려내어 법조인(판사·검사·변호사)에게 필요한 균형 감각과 공감 능력 탐색"}, {"id": 73, "title": "소수의견", "author": "손아람", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788975278570", "job": "국선 변호사('윤진원') 및 사회부 기자('공수경')", "point": "국가 권력과 맞서는 법정 공방과 취재 과정을 통해 공익 변호사, 탐사보도 저널리스트, 법사회학의 진실 추구 정신 탐색"}, {"id": 74, "title": "붉은 손가락", "author": "히가시노 게이고", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788972750093", "job": "경찰 형사('가가 교이치로')", "point": "단서를 조합해 사건 이면의 가족 심리를 꿰뚫는 수사 과정을 통해 경찰행정, 범죄심리학(프로파일링), 과학수사의 본질 탐색"}, {"id": 75, "title": "도가니", "author": "공지영", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788936434274", "job": "청각장애학교 교사('강인호') 및 인권운동가('서유진')", "point": "사회적 약자를 대상으로 한 인권 침해에 맞서는 과정을 통해 사회복지학, 특수교육, 인권법 및 공익 제보·언론의 역할 성찰"}, {"id": 76, "title": "앵무새 죽이기", "author": "하퍼 리", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788932917207", "job": "인권 변호사('애티커스 핀치')", "point": "사회적 편견과 압박 속에서도 소수자를 변호하는 아버지의 모습을 통해 법조인의 직업 윤리, 정의감, 시민 의식 정립"}, {"id": 77, "title": "변신", "author": "프란츠 카프카", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788937460043", "job": "영업사원('그레고르 잠자')", "point": "갑자기 벌레로 변한 한 노동자를 통해 가족·사회 구조 속 노동 소외, 사회복지, 인간 존엄성의 가치 성찰"}, {"id": 78, "title": "연을 쫓는 아이", "author": "할레드 호세이니", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9791167901187", "job": "소설가('아미르')", "point": "전쟁과 이주, 과거의 과오를 속죄하는 과정을 통해 국제관계학, 인권 보호, 전쟁·난민 문제에 대한 세계시민 의식 확장"}, {"id": 79, "title": "살인자의 기억법", "author": "김영하", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9791197021688", "job": "수의사 출신 전직 연쇄살인범('김병수') 및 경찰관('박주태')", "point": "알츠하이머로 기억을 잃어가는 화자의 시점을 통해 신경과학, 범죄심리학, 수사관의 심리 분석을 독특한 서사 구조로 탐색"}, {"id": 80, "title": "우리들의 행복한 시간", "author": "공지영", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788993824315", "job": "대학교수('문유정') 및 교도소 사목 수녀('모니카')", "point": "사형수와의 만남을 통해 교정행정(교도관), 범죄학, 사회복지 및 심리 치유의 현실과 인간 존엄성 성찰"}, {"id": 81, "title": "살인자의 쇼핑몰", "author": "강지영", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788954442145", "job": "특수 물품 온라인 쇼핑몰 운영자 및 전직 용병('정진만')", "point": "위기 상황에서 생존 전략과 보안 시스템을 설계하는 과정을 통해 위기관리 전문가, 보안 컨설턴트, 특수 경호·안전 분야의 치밀함 탐색"}, {"id": 82, "title": "경우 없는 세계", "author": "백온유", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788936439026", "job": "아동복지시설 사회복지사 및 보호종료아동('경우')", "point": "보육원 퇴소 후 홀로서기를 준비하는 청소년과 이를 돕는 시설 종사자를 통해 사회복지학, 아동청소년학, 자립 지원 공공정책의 역할 고찰"}, {"id": 83, "title": "재심", "author": "박상규", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788954646154", "job": "탐사보도 기자·재심 전문 변호사", "point": "억울한 누명을 쓴 이들의 재심 과정을 통해 형사법, 사법 정의, 언론의 진실 추적과 인권 보호 역할 탐색"}, {"id": 84, "title": "악의", "author": "히가시노 게이고", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788972754190", "job": "형사('가가 교이치로')", "point": "사건의 동기를 집요하게 추적하는 수사 기록을 통해 범죄수사학, 진술 분석, 경찰 조직의 논리적 추론 능력 탐색"}, {"id": 85, "title": "이방인", "author": "알베르 카뮈", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788937460074", "job": "선박 중개소 직원('뫼르소') 및 재판관·검사·변호사", "point": "살인 사건의 재판 과정을 통해 형사 사법 절차, 법적 책임, 사회 규범과 개인의 양심 성찰"}, {"id": 86, "title": "파리대왕", "author": "윌리엄 골딩", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788931003871", "job": "무인도 소년 공동체 리더('랠프'와 '잭')", "point": "법과 제도가 사라진 상황에서 벌어지는 권력 투쟁을 통해 정치학, 행정학, 법치주의와 민주적 의사결정의 중요성 탐색"}, {"id": 87, "title": "7년의 밤", "author": "정유정", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788956604992", "job": "댐 관리소장 및 경찰·수사 추적자", "point": "극한 상황에서 벌어지는 사건과 인간 본성을 통해 경찰행정, 재난 시설 안전 관리, 범죄 심리 분석 체험"}, {"id": 88, "title": "유진과 유진", "author": "이금이", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9791197120541", "job": "중·고교생(성장기 청소년, 유진)", "point": "상처를 회복하고 일상을 되찾아가는 두 소녀의 서사를 통해 아동보호 정책, 사회복지, 피해자 심리 지원 직무 이해"}, {"id": 89, "title": "동물농장", "author": "조지 오웰", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788976416599", "job": "권력 엘리트가 된 돼지들과 시민 동물들", "point": "이상적 혁명이 독재로 변질되는 과정을 통해 정치외교학, 공공행정, 권력 감시와 시민 사회의 역할 탐구"}, {"id": 90, "title": "어린 왕자", "author": "생텍쥐페리", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788954603096", "job": "비행기 조종사(화자)와 여러 별의 행정가·지리학자", "point": "왕, 사업가, 지리학자 등 다양한 직업군을 풍자하며 직업의 본질, 공공적 책임, 인간관계의 가치를 성찰"}, {"id": 91, "title": "난장이가 쏘아올린 작은 공", "author": "조세희", "category": "3. 법·경찰·행정·교육·사회", "genre": "소설", "isbn": "9788995151228", "job": "도시 빈민 노동자 가족과 도시 개발 행정가", "point": "산업화 시대의 주거권과 노동 문제를 조명하며 도시계획학, 노동법, 사회복지 및 공공정책의 공정성 성찰"}, {"id": 92, "title": "개인주의자 선언", "author": "문유석", "category": "3. 법·경찰·행정·교육·사회", "genre": "에세이", "isbn": "9788954637756", "job": "판사 (전 부장판사)", "point": "법정 안팎에서 마주한 사회 갈등과 한국 조직 문화를 분석하며 법조인(판사)에게 요구되는 합리적 사고, 균형 감각, 시민의식 탐색"}, {"id": 93, "title": "우리들의 변호사", "author": "박준영", "category": "3. 법·경찰·행정·교육·사회", "genre": "에세이", "isbn": "9788961570893", "job": "재심 전문 변호사", "point": "고졸 출신으로 사법시험에 합격해 억울한 누명을 쓴 사람들의 재심을 이끌어낸 생애를 통해 인권 변호사의 직업적 소명과 사법 정의 고찰"}, {"id": 94, "title": "나는 대한민국 외교관입니다", "author": "민동석", "category": "3. 법·경찰·행정·교육·사회", "genre": "에세이", "isbn": "9791169838771", "job": "외교관 (저자 민동석)", "point": "외교관의 업무와 재외공관 생활, 외교 현장의 사례 및 외교관이 되는 과정을 살펴보며 정치외교학·국제관계학·국제기구 및 공공외교 분야 진로 탐색"}, {"id": 95, "title": "죽은 자의 집 청소", "author": "김완", "category": "3. 법·경찰·행정·교육·사회", "genre": "에세이", "isbn": "9788934992493", "job": "특수청소부 (고독사·사건 현장 정리 전문가)", "point": "고독사 현장을 정리하며 마주한 현대 사회의 단절과 빈곤 문제를 통해 사회학, 사회복지학, 공공정책 및 노인복지 전문가가 해결해야 할 과제 탐색"}, {"id": 96, "title": "나는 매주 시체를 보러 간다", "author": "유성호", "category": "3. 법·경찰·행정·교육·사회", "genre": "에세이", "isbn": "9788950979409", "job": "법의학자 (서울대 의대 법의학교실 교수)", "point": "부검을 통해 망자의 마지막 억울함을 밝히는 법의학자의 일상을 통해 법의학, 과학수사(CSI), 병리학의 전문성과 생명 윤리 탐색"}, {"id": 97, "title": "정의란 무엇인가", "author": "마이클 샌델", "category": "3. 법·경찰·행정·교육·사회", "genre": "에세이", "isbn": "9788937834790", "job": "정치철학자 (하버드대 교수)", "point": "공리주의·자유주의·공동체주의를 실제 사회 딜레마에 적용하며 법학, 정치외교학, 행정학의 윤리적 판단 기준 정립"}, {"id": 98, "title": "지연된 정의", "author": "박상규", "category": "3. 법·경찰·행정·교육·사회", "genre": "에세이", "isbn": "9788964374023", "job": "탐사보도 기자(박상규) ※ 작중 인물: 재심 전문 변호사(박준영)", "point": "사법 피해자들의 누명을 벗기기 위한 취재와 변론 기록을 통해 탐사보도 저널리스트, 인권 변호사, 사법 제도의 책임 탐색"}, {"id": 99, "title": "악의 마음을 읽는 자들", "author": "고나무·권일용", "category": "3. 법·경찰·행정·교육·사회", "genre": "에세이", "isbn": "9791159922251", "job": "대한민국 1호 프로파일러(경찰) 및 논픽션 작가", "point": "범죄자 면담과 행동 분석으로 과학수사의 기틀을 다진 기록을 통해 경찰행정, 범죄심리학, 프로파일링 직무 탐색"}, {"id": 100, "title": "공정하다는 착각", "author": "마이클 샌델", "category": "3. 법·경찰·행정·교육·사회", "genre": "에세이", "isbn": "9791164136452", "job": "정치철학자 (하버드대 교수)", "point": "능력주의 사회의 명암과 교육 불평등을 분석하며 교육정책, 사회학, 공공행정 전문가의 문제의식 확장"}, {"id": 101, "title": "선량한 차별주의자", "author": "김지혜", "category": "3. 법·경찰·행정·교육·사회", "genre": "에세이", "isbn": "9788936477196", "job": "법학·사회복지학 연구자 (강릉원주대 교수)", "point": "일상 속 무의식적 편견과 차별 구조를 해부하며 인권법, 사회복지학, 다문화·공공정책 설계의 감수성 함양"}, {"id": 102, "title": "우리의 불행은 당연하지 않습니다", "author": "김누리", "category": "3. 법·경찰·행정·교육·사회", "genre": "에세이", "isbn": "9788965749899", "job": "독문학자 (중앙대 교수)", "point": "한국 사회의 구조적 문제를 교육·인문학·독일 사회와의 비교로 분석하며 인문학, 사회학, 공공정책 전문가의 문제의식 확장"}, {"id": 103, "title": "팩트풀니스", "author": "한스 로슬링·올라 로슬링·안나 로슬링 뢴룬드", "category": "3. 법·경찰·행정·교육·사회", "genre": "에세이", "isbn": "9788934985068", "job": "보건학자·통계학자", "point": "통계와 팩트 기반으로 세계 빈곤·인구·보건 데이터를 바로 읽는 법을 통해 국제개발협력, 정책 분석, 데이터 리터러시 탐구"}, {"id": 104, "title": "죽은 시인의 사회", "author": "N.H. 클라인바움", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788988027400", "job": "사립학교 영어 교사('존 키팅')", "point": "획일화된 입시 교육 속에서 학생의 주체성을 일깨우는 수업을 통해 교육학, 교직(중등교사), 교육 철학의 본질 탐색"}, {"id": 105, "title": "완득이", "author": "김려령", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788936456085", "job": "고등학교 교사('이동주')", "point": "다문화 가정·저소득층 학생을 유쾌하면서도 진심으로 이끄는 멘토링을 통해 생활지도 교사, 청소년 상담사, 다문화 교육 탐색"}, {"id": 106, "title": "미드나잇 라이브러리", "author": "매트 헤이그", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9791191056556", "job": "도서관 사서('엘름 부인' 및 '노라 시드')", "point": "수많은 인생의 기록이 담긴 도서관을 매개로 타인의 진로와 삶의 선택을 돕는 문헌정보학(사서) 및 진로진학 상담의 의미 고찰"}, {"id": 107, "title": "종의 기원담", "author": "김보영", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788954672214", "job": "생명·역사 기록 연구자 및 탐색자", "point": "지식과 기록의 해석을 통해 학문 연구, 문헌·사료 분석, 비판적 사고와 인문학적 상상력 확장"}, {"id": 108, "title": "배를 엮다", "author": "미우라 시온", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788956606798", "job": "출판사 사전편집부 편집자('마지메 미쓰야')", "point": "하나의 국어사전을 완성하기 위해 15년간 단어의 용례를 수집하고 정의하는 과정을 통해 국어국문학, 출판 편집자, 콘텐츠 기획자 탐색"}, {"id": 109, "title": "창가의 토토", "author": "구로야나기 테츠코", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788934996309", "job": "대안학교('도모에 학원') 교장('고바야시 소사쿠')", "point": "전철을 교실로 삼고 아이들의 개성을 존중하는 교육 방식을 통해 유아·초등교육학, 특수교육, 대안교육 설계자의 비전 탐색"}, {"id": 110, "title": "책과 노니는 집", "author": "이영서", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788954607346", "job": "조선시대 필사쟁이(책 베껴 쓰는 사람) 및 책쾌(서적 중개인)", "point": "책이 귀하던 시절 지식을 유통하던 직업인들을 통해 출판 유통의 역사, 기록학, 미디어 커뮤니케이션의 뿌리 탐색"}, {"id": 111, "title": "장미의 이름", "author": "움베르토 에코", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788932917818", "job": "수도원 도서관 사서 및 수사관('윌리엄 수도사')", "point": "중세 수도원 도서관의 금서를 둘러싼 미스터리를 추적하는 과정을 통해 역사학, 문헌정보학, 고문서 해독 및 기호학의 학문적 탐구력 체험"}, {"id": 112, "title": "소설가 구보 씨의 일일", "author": "박태원", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9791198275028", "job": "근대 소설가 겸 인문학 관찰자('구보')", "point": "경성 시내를 거닐며 시대를 기록하는 시선을 통해 국어국문학, 인문학 연구, 도시 기록학(아카이빙)의 기초 탐색"}, {"id": 113, "title": "이상한 도서관", "author": "무라카미 하루키", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788970129037", "job": "도서관 지하 미로 사서 및 소년", "point": "지식의 수집·분류·보존이라는 도서관의 기능을 은유적으로 체험하며 문헌정보학, 사서, 기록 관리 직무 탐색"}, {"id": 114, "title": "마틸다", "author": "로알드 달", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788952787330", "job": "초등교사('허니 선생님') 및 다독가 소녀('마틸다')", "point": "재능 있는 학생을 알아보고 성장시키는 교사의 역할을 통해 초등교육학, 영재교육, 독서교육 전문가 탐색"}, {"id": 115, "title": "바람의 그림자", "author": "카를로스 루이스 사폰", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788954673907", "job": "잊혀진 책들의 묘지 사서 및 고서점 주인", "point": "소실 위기의 책을 추적하며 출판사 편집, 서지학, 도서관 아카이브, 문화 콘텐츠 보존의 가치를 탐색"}, {"id": 116, "title": "빨강머리 앤", "author": "루시 모드 몽고메리", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9791164450084", "job": "시골 학교 교사('앤 셜리')", "point": "문학적 감수성과 교육에 대한 열정을 지닌 교사의 성장을 통해 교육학, 아동문학, 진로지도 교사의 자질 탐색"}, {"id": 117, "title": "우리들의 일그러진 영웅", "author": "이문열", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788937420207", "job": "초등학생 화자('한병태') 및 담임교사(보조 인물)", "point": "교실 내 권력 구조와 교사의 리더십을 통해 교육사회학, 학급 경영, 민주 시민 교육의 중요성 성찰"}, {"id": 118, "title": "페인트", "author": "이희영", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788936459093", "job": "NC센터 청소년('제누') 및 센터 교사·상담가('가디')", "point": "부모를 면접하고 선택하는 미래 제도를 통해 청소년지도학, 교육정책, 가족사회학의 새로운 시선 탐색"}, {"id": 119, "title": "시간을 파는 상점", "author": "김선영", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788954427173", "job": "진로·고민 해결 아르바이트 고등학생('온조')", "point": "시간을 거래하며 타인의 문제를 해결하는 과정을 통해 진로 상담, 문제해결형 학습(PBL), 청소년 심리 이해"}, {"id": 120, "title": "위저드 베이커리", "author": "구병모", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788936433697", "job": "신비한 빵집 제빵사 및 고민하는 고등학생", "point": "선택의 대가를 고민하는 청소년 서사를 통해 문예창작, 스토리텔링 기획, 상담·멘토링의 역할 고찰"}, {"id": 121, "title": "수레바퀴 아래서", "author": "헤르만 헤세", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788932925912", "job": "신학교 우등생('한스')과 기숙사 교사들", "point": "과도한 입시·학업 압박의 폐해를 그린 고전을 통해 교육철학, 학업 상담, 건강한 진로 설계의 필요성 성찰"}, {"id": 122, "title": "책만 보는 바보", "author": "안소영", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788984312272", "job": "조선시대 실학자·서적 수집가('이덕무')", "point": "가난 속에서도 책과 지식을 탐구한 실학자의 삶을 통해 문헌정보학, 역사학, 출판·기록 문화의 가치 탐색"}, {"id": 123, "title": "모스크바의 신사", "author": "에이모 토울스", "category": "4. 교육·학문·문헌·출판", "genre": "소설", "isbn": "9788972758945", "job": "호텔 메트로폴 웨이터·귀족('로스토프 백작')", "point": "제한된 공간에서 역사와 문학을 통해 타인을 교육하고 교감하는 과정을 통해 인문학 연구, 교양 교육, 멘토링 탐색"}, {"id": 124, "title": "교사가 말하는 교사 교사가 꿈꾸는 교사", "author": "권재원", "category": "4. 교육·학문·문헌·출판", "genre": "에세이", "isbn": "9788963191454", "job": "현직 중학교 교사·교육 칼럼니스트 (저자 권재원)", "point": "교사가 실제로 맡는 역할과 학교 현장의 갈등, 교육철학과 전문성의 의미를 살펴보며 사범대 진학·중등교사 진로 및 공교육의 과제 탐색"}, {"id": 125, "title": "번역에 살고 죽고", "author": "권남희", "category": "4. 교육·학문·문헌·출판", "genre": "에세이", "isbn": "9788960906822", "job": "출판 번역가", "point": "외국어 문장의 뉘앙스와 문화적 맥락을 우리말로 옮기는 번역가의 치열한 일상을 통해 어문학, 통번역학, 이문화 커뮤니케이션 전문가의 역량 탐색"}, {"id": 126, "title": "역사의 쓸모", "author": "최태성", "category": "4. 교육·학문·문헌·출판", "genre": "에세이", "isbn": "9791130621968", "job": "역사 교사·역사 강사", "point": "역사 속 인물과 사건을 현재의 삶과 진로 선택에 연결하며 사학, 역사교육, 인문학적 통찰을 기르는 방법 탐색"}, {"id": 127, "title": "나의 한국현대사", "author": "유시민", "category": "4. 교육·학문·문헌·출판", "genre": "에세이", "isbn": "9788971999080", "job": "작가·정치학 연구자", "point": "현대사의 핵심 사건을 시민의 눈높이에서 정리하며 역사학, 정치학, 공공 지식인 및 저술가의 역할 탐색"}, {"id": 128, "title": "사피엔스", "author": "유발 하라리", "category": "4. 교육·학문·문헌·출판", "genre": "에세이", "isbn": "9788934972464", "job": "역사학자 (히브리대 교수)", "point": "인류 진화와 인지혁명·과학혁명을 통섭적으로 조망하며 역사학, 인류학, 미래학 연구자의 거시적 통찰 체험"}, {"id": 129, "title": "공부하는 힘", "author": "유시민", "category": "4. 교육·학문·문헌·출판", "genre": "에세이", "isbn": "9788956056586", "job": "작가·지식인·전 보건복지부 장관", "point": "자기주도적 독서와 글쓰기, 평생 학습 전략을 통해 인문학 연구, 교육, 지식 큐레이션 역량 탐색"}, {"id": 130, "title": "공부의 미래", "author": "구본권", "category": "4. 교육·학문·문헌·출판", "genre": "에세이", "isbn": "9791172134631", "job": "IT·디지털 인문학 전문기자", "point": "AI 시대에 필요한 문해력, 질문력, 평생 학습 전략을 통해 미래 교육학, 에듀테크, 자기주도 진로 설계 탐색"}, {"id": 131, "title": "유시민의 글쓰기 특강", "author": "유시민", "category": "4. 교육·학문·문헌·출판", "genre": "에세이", "isbn": "9788965133520", "job": "작가·전 보건복지부 장관", "point": "논리적 글쓰기와 독해의 원칙을 익히며 국어국문학, 언론·출판, 모든 학문 분야의 핵심 소통 역량 강화"}, {"id": 132, "title": "가르칠 수 있는 용기", "author": "파커 J. 파머", "category": "4. 교육·학문·문헌·출판", "genre": "에세이", "isbn": "9788956991573", "job": "교육학자·교수", "point": "교사 자신의 내면과 소명을 돌아보며 사범대학 진학, 교육철학, 학생과 진정으로 만나는 교사의 태도 성찰"}, {"id": 133, "title": "책은 도끼다", "author": "박웅현", "category": "4. 교육·학문·문헌·출판", "genre": "에세이", "isbn": "9788956055466", "job": "광고인·인문학 독서가", "point": "문학·예술·철학 책을 깊이 읽고 창의적 아이디어로 전환하는 과정을 통해 독서교육, 인문학적 기획력 탐색"}, {"id": 134, "title": "언어의 온도", "author": "이기주", "category": "4. 교육·학문·문헌·출판", "genre": "에세이", "isbn": "9791195522125", "job": "작가·출판인·전 기자", "point": "일상 속 말과 글의 결을 포착해내는 관찰력을 통해 국어국문학, 문예창작, 출판·에디팅 직무의 감수성 탐색"}, {"id": 135, "title": "불편한 편의점", "author": "김호연", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9791161571188", "job": "편의점 야간 아르바이트생('독고') 및 점주('염 여사')", "point": "골목 상권 분석, 고객 맞춤형 상품 발주, 진상 고객 응대 등 유통·리테일 경영의 기초와 서비스 마인드 탐색"}, {"id": 136, "title": "나미야 잡화점의 기적", "author": "히가시노 게이고", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9788972756194", "job": "잡화점 주인('나미야 유지') 및 가업 승계·진로 고민자들", "point": "생선가게 가업을 이을지 음악을 할지 고민하는 청년 등을 통해 진로 의사결정 기준, 중소기업 승계, 상담 코칭의 가치 고찰"}, {"id": 137, "title": "달러구트 꿈 백화점", "author": "이미예", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9791165341909", "job": "백화점 판매 매니저('페니') 및 상품 개발자", "point": "고객의 잠재적 니즈를 파악해 상품을 기획·진열하고 프로모션하는 과정을 통해 마케팅, 상품 기획(MD), 소비자 심리학 이해"}, {"id": 138, "title": "어서 오세요, 휴남동 서점입니다", "author": "황보름", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9791197377143", "job": "독립서점 창업자('영주') 및 바리스타('민준')", "point": "퇴사 후 서점을 창업해 북큐레이션, 작가 초청 강연, SNS 홍보로 수익 구조를 만들어가는 1인 창업, 공간 브랜딩, 문화 기획 탐색"}, {"id": 139, "title": "여인들의 행복 백화점", "author": "에밀 졸라", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9788952779816 (리커버) / 9788952764706·713 (1·2권)", "job": "백화점 판매원('드니즈') 및 창업주('옥타브 무레')", "point": "현대 백화점의 탄생기 속에서 박리다매, 시즌 세일, 충동구매 유도 디스플레이 등 현대 경영학·유통산업·마케팅 전략의 원형 탐색"}, {"id": 140, "title": "편의점 인간", "author": "무라타 사야카", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9788952235268", "job": "편의점 장기 아르바이트생('후루쿠라 게이코')", "point": "매장 매뉴얼을 완벽히 체화해 운영 효율을 극대화하는 주인공을 통해 프랜차이즈 시스템 표준화(SOP)와 조직 내 노동의 의미 탐구"}, {"id": 141, "title": "고래", "author": "천명관", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9788954623414", "job": "벽돌공장 사장·극장주('금복') 및 다양한 근현대 산업 노동자", "point": "시대 흐름을 읽고 국밥집에서 거대 벽돌공장까지 사업을 확장하는 과정을 통해 기업가 정신, 산업화 시대의 경영 전략과 리스크 관리 탐색"}, {"id": 142, "title": "세일즈맨의 죽음", "author": "아서 밀러", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9788937462184", "job": "외판원(영업사원 '윌리 로먼')", "point": "평생을 영업 현장에서 뛰었으나 변화하는 시장에 적응하지 못한 인물을 통해 영업·마케팅 직무의 현실과 직업적 자아 정체성 성찰"}, {"id": 143, "title": "크리스마스 캐럴", "author": "찰스 디킨스", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9791170404132", "job": "금융·대부업 사무소 공동 경영자('에벤에저 스크루지')", "point": "이윤 추구만을 목표로 하던 냉혹한 자본가가 사회적 책임을 깨닫는 과정을 통해 기업의 사회적 책임(CSR), ESG 경영, 윤리적 자본주의 고찰"}, {"id": 144, "title": "바빌론 부자들의 돈 버는 지혜", "author": "조지 S. 클레이슨", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9791139717969", "job": "바빌론의 전차 제작자('반시르') 및 금융가('아카드')", "point": "우화 형식의 고전 경제 소설을 통해 저축, 투자, 리스크 관리, 금융 문해력 등 경제·경영의 기본 원칙 탐색"}, {"id": 145, "title": "달러구트 꿈 백화점 2", "author": "이미예", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9791165343729", "job": "백화점 운영팀장·민원 처리 담당자('페니')", "point": "고객 컴플레인 해결, 신상품 론칭, 파트너사 협상을 통해 서비스 경영, CRM(고객관계관리), 상품 기획(MD) 실무 이해"}, {"id": 146, "title": "메리골드 마음 세탁소", "author": "윤정은", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9791191891287", "job": "마음 세탁소 창업자('지은')", "point": "고객의 감정 니즈에 맞춘 맞춤형 서비스 브랜딩을 통해 감성 마케팅, 1인 브랜드 창업, 서비스 디자인 탐색"}, {"id": 147, "title": "위대한 개츠비", "author": "프랜시스 스콧 피츠제럴드", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9788937460753", "job": "채권 중개인('닉 캐러웨이') 및 신흥 부호('개츠비')", "point": "1920년대 미국 금융 호황기의 욕망과 몰락을 통해 금융학, 투자윤리, 자본주의 시장 심리의 이면 성찰"}, {"id": 148, "title": "베니스의 상인", "author": "윌리엄 셰익스피어", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9788937427756", "job": "무역상('안토니오') 및 금융업자('샤일록')", "point": "해상 무역 보험, 계약법, 이자율 갈등을 통해 무역학, 계약·금융법, 리스크 관리의 역사적 기원 탐색"}, {"id": 149, "title": "상도", "author": "최인호", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9788958662099", "job": "거상·무역 경영자('임상옥')", "point": "이익보다 사람을 남긴다는 상도의 원칙을 통해 윤리경영, 리더십, 국제 무역 협상 및 기업가 정신 탐색"}, {"id": 150, "title": "부자 아빠 가난한 아빠", "author": "로버트 기요사키", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9791158883591", "job": "기업가·투자자·금융 교육가", "point": "자산과 부채의 차이, 현금흐름 관리, 금융 문해력의 기초를 통해 경제학, 재무관리, 창업 마인드 탐구"}, {"id": 151, "title": "불편한 편의점 2", "author": "김호연", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9791161571379", "job": "편의점 매니저·아르바이트생 및 지역 소상공인", "point": "점포 운영 효율화, 지역 커뮤니티 마케팅, 세대 간 협업을 통해 소상공인 경영, 유통관리, 팀 리더십 탐색"}, {"id": 152, "title": "정글만리 1", "author": "조정래", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9788965744023", "job": "종합상사 무역 영업 부장('전대광') 및 글로벌 비즈니스맨", "point": "중국 시장을 무대로 벌어지는 치열한 수출입 협상과 현지화 전략을 통해 국제무역학, B2B 영업, 글로벌 경영 실무 탐색"}, {"id": 153, "title": "월든", "author": "헨리 데이비드 소로", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9788932910680", "job": "자연주의자·철학자·저술가", "point": "소비와 효율 중심의 현대 경제를 성찰하며 지속가능한 경제, 미니멀리즘 창업, ESG 경영 가치 탐색"}, {"id": 154, "title": "악마는 프라다를 입는다", "author": "로런 와이스버거", "category": "5. 경영·경제·마케팅·창업", "genre": "소설", "isbn": "9791141614034", "job": "패션 매거진 편집장 비서('앤드리아')", "point": "글로벌 미디어·패션 기업의 치열한 업무 환경과 마케팅·홍보 실무를 통해 패션 마케팅, PR, 조직 적응력 탐색"}, {"id": 155, "title": "마케터의 일", "author": "장인성", "category": "5. 경영·경제·마케팅·창업", "genre": "에세이", "isbn": "9791187289319", "job": "IT 기업 마케팅 총괄 임원(CMO)", "point": "'배달의민족' 브랜딩을 이끈 마케터의 경험을 통해 경영학(마케팅), 브랜드 전략, 소비자 행동 분석이 실제 비즈니스에서 작동하는 원리 탐색"}, {"id": 156, "title": "50대 사건으로 보는 돈의 역사", "author": "홍춘욱", "category": "5. 경영·경제·마케팅·창업", "genre": "에세이", "isbn": "9791135422225", "job": "이코노미스트 (전 증권사·연기금 이코노미스트)", "point": "경제 지표와 역사적 사건을 분석해 시장의 흐름을 예측하는 이코노미스트의 시각을 통해 경제학, 금융공학, 자산운용가(애널리스트)의 분석 능력 탐색"}, {"id": 157, "title": "창업가의 일", "author": "임정민", "category": "5. 경영·경제·마케팅·창업", "genre": "에세이", "isbn": "9791187289197", "job": "IT 스타트업 창업가·프로덕트 매니저(PM)", "point": "글로벌 IT 기업을 거쳐 직접 스타트업을 창업하며 겪은 투자 유치, 팀 빌딩, 실패 극복기를 통해 기업가 정신, 벤처 경영, 서비스 기획(PM) 탐색"}, {"id": 158, "title": "슈독: 나이키 창업자 필 나이트 자서전", "author": "필 나이트", "category": "5. 경영·경제·마케팅·창업", "genre": "에세이", "isbn": "9788964359020", "job": "글로벌 스포츠 브랜드('나이키') 창업자", "point": "회계사 출신 청년이 일본 운동화 수입 판매로 시작해 세계 최고의 스포츠 브랜드를 일궈낸 생애를 통해 국제무역, 공급망 관리(SCM), 글로벌 브랜드 마케팅 탐색"}, {"id": 159, "title": "브랜드가 되어 간다는 것", "author": "김정태", "category": "5. 경영·경제·마케팅·창업", "genre": "에세이", "isbn": "9791165341176", "job": "브랜드 전략가·마케터", "point": "기업과 개인의 브랜드 정체성을 구축하는 과정을 통해 마케팅, 브랜딩, 경영 전략 및 커뮤니케이션 탐색"}, {"id": 160, "title": "일론 머스크", "author": "월터 아이작슨", "category": "5. 경영·경제·마케팅·창업", "genre": "에세이", "isbn": "9791171170418", "job": "테슬라·스페이스X 창업자(전기 작가 저술)", "point": "전기차, 우주 로켓, AI 분야를 개척하는 혁신가의 의사결정과 리스크 감수 과정을 통해 첨단 기술 창업과 경영 리더십 탐색"}, {"id": 161, "title": "스티브 잡스", "author": "월터 아이작슨", "category": "5. 경영·경제·마케팅·창업", "genre": "에세이", "isbn": "9788937483943", "job": "애플 창업자(전기 작가 저술)", "point": "기술과 인문학의 교차점에서 제품을 혁신한 과정을 통해 IT 경영, 산업디자인, 브랜드 스토리텔링 역량 탐색"}, {"id": 162, "title": "돈의 속성", "author": "김승호", "category": "5. 경영·경제·마케팅·창업", "genre": "에세이", "isbn": "9791188331796", "job": "글로벌 외식 프랜차이즈 회장(창업가)", "point": "자수성가 창업가의 자본 관리 원칙과 금융 문해력을 통해 기업가 정신, 재무관리, 자산 형성의 기초 이해"}, {"id": 163, "title": "EBS 다큐프라임 자본주의", "author": "EBS 자본주의 제작팀", "category": "5. 경영·경제·마케팅·창업", "genre": "에세이", "isbn": "9788957365793", "job": "경제 다큐멘터리 제작진·경제학자", "point": "은행, 화폐, 소비 심리, 금융 위기를 쉽게 풀어내어 경제학, 금융산업, 거시경제 흐름의 기본 원리 학습"}, {"id": 164, "title": "원씽(The One Thing)", "author": "게리 켈러·제이 파파산", "category": "5. 경영·경제·마케팅·창업", "genre": "에세이", "isbn": "9788997575169", "job": "부동산 기업 창업자·경영 컨설턴트", "point": "목표 달성을 위해 핵심 하나에 집중하는 생산성 전략을 통해 경영 컨설팅, 프로젝트 관리, 자기경영 역량 탐색"}, {"id": 165, "title": "건축무한육면각체의 비밀", "author": "장용민", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9791127561994", "job": "건축학도·건축가 및 취재 기자", "point": "천재 건축가 이상(김해경)의 설계 도면과 근대 건축물을 추적하며 건축학, 공간 설계, 건축사학의 매력 탐색"}, {"id": 166, "title": "달과 6펜스", "author": "서머싯 몸", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788937460388", "job": "증권 중개인 → 순수 화가('찰스 스트릭랜드')", "point": "안정된 직업을 버리고 예술에 모든 것을 바친 인물을 통해 순수 예술가의 창작 열정과 직업적 안정성 사이의 가치 선택 고민"}, {"id": 167, "title": "꿀벌과 천둥", "author": "온다 리쿠", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788972758303", "job": "클래식 피아니스트(국제 콩쿠르 참가자들)", "point": "악보 해석, 연습 루틴, 무대 공포증 극복, 조율사의 역할까지 공연예술 전공자 및 음악 산업 전문가의 치열한 세계 탐색"}, {"id": 168, "title": "달팽이 식당", "author": "오가와 이토", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788925577609", "job": "1인 예약제 레스토랑 오너 셰프('링코')", "point": "고객의 사연에 맞춘 식재료 선정과 조리법을 연구하는 과정을 통해 조리과학, 외식경영, 푸드 스타일링의 가치 탐색"}, {"id": 169, "title": "삼미 슈퍼스타즈의 마지막 팬클럽", "author": "박민규", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9791160404517", "job": "삼미 팬 출신 회사원(화자) 및 프로야구 문화", "point": "1980년대 프로야구 출범과 스포츠 산업의 이면을 유쾌하게 그려내며 스포츠 문화, 스포츠 마케팅 및 삶의 태도 탐색"}, {"id": 170, "title": "불안", "author": "알랭 드 보통", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788932911922", "job": "철학자·작가", "point": "사회적 지위와 성공에 대한 불안을 분석하며 인문·사회적 통찰과 자신만의 직업 가치관 정립"}, {"id": 171, "title": "노인과 바다", "author": "어니스트 헤밍웨이", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788937462788", "job": "쿠바 연안의 소형 어선 어부('산티아고')", "point": "84일간 고기를 잡지 못하면서도 바다의 흐름과 어류의 습성을 읽으며 사투를 벌이는 노인을 통해 수산·해양학의 현장성과 장인정신 탐색"}, {"id": 172, "title": "향수", "author": "파트리크 쥐스킨트", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788932920290", "job": "조향사('장 바티스트 그르누이' 및 '주세페 발디니')", "point": "꽃과 사물에서 향기를 추출(냉침법·증류법)하고 배합하는 과정을 통해 화학공학, 화장품·향료 연구원(조향사)의 전문 기술 탐색"}, {"id": 173, "title": "빌리 엘리어트", "author": "멜빈 버지스", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788991503205", "job": "탄광 노동자 아버지와 발레 무용수 지망생('빌리')", "point": "광산 파업이라는 산업 구조 변화 속에서 성별 고정관념을 깨고 무용수의 꿈을 키우는 과정을 통해 공연예술(무용), 진로 장벽 극복 탐색"}, {"id": 174, "title": "데미안", "author": "헤르만 헤세", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788937460449", "job": "청년 화가 지망생('싱클레어')", "point": "내면의 자아를 찾고 예술적 감수성을 일깨우는 성장 서사를 통해 순수예술, 심리학, 진로 정체성 탐색"}, {"id": 175, "title": "레디 플레이어 원", "author": "어니스트 클라인", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788960776654", "job": "게이머('웨이드 와츠') 및 VR 게임 창업자('제임스 할리데이', 보조 인물)", "point": "거대 가상세계 '오아시스'를 구축한 천재 개발자의 유산을 추적하며 게임 개발(기획·프로그래밍), 메타버스 UX/UI 디자인, 가상경제 탐색"}, {"id": 176, "title": "그리고 아무도 없었다", "author": "애거사 크리스티", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9791162201466", "job": "판사·의사·경찰 등 다양한 직업군 용의자", "point": "치밀한 논리적 추리와 심리 묘사를 통해 추리문학, 과학수사, 조사·분석 전문가의 사고력 탐색"}, {"id": 177, "title": "오페라의 유령", "author": "가스통 르루", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788932926063", "job": "건축가·작곡가·유령('에릭') 및 성악가", "point": "오페라 극장의 지하 구조와 공연 무대 연출을 통해 공연예술학, 무대미술·조명, 성악 및 극장 경영 탐색"}, {"id": 178, "title": "색채가 없는 다자키 쓰쿠루와 그가 순례를 떠난 해", "author": "무라카미 하루키", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788937487927", "job": "철도역 설계 엔지니어('다자키 쓰쿠루')", "point": "전국의 철도역을 설계하는 주인공의 직업적 몰입을 통해 건축설계, 교통공학, 도시 인프라 디자인 탐색"}, {"id": 179, "title": "음악 속으로", "author": "케틸 비외른스타트", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788954615266", "job": "피아니스트 지망생·십대 소년 ('악셀 빈딩')", "point": "세계적인 피아니스트를 꿈꾸는 십대의 연습과 경쟁, 좌절과 성장을 따라가며 피아노 연주·음악교육·공연예술 및 예술가의 진로와 지속적인 훈련 탐색"}, {"id": 180, "title": "어린 왕자", "author": "생텍쥐페리", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788932917245", "job": "비행기 조종사(화자) 및 여러 별의 직업인", "point": "조종사의 시선으로 만난 다양한 직업군을 통해 직업의 본질, 책임감, 인간관계와 삶의 가치 성찰"}, {"id": 181, "title": "카모메 식당", "author": "무레 요코", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788971848517", "job": "핀란드 일본 가정식 식당 창업 셰프('사치에')", "point": "낯선 해외 도시에서 간결한 메뉴와 공간 철학으로 식당을 운영하는 과정을 통해 외식창업, 공간 브랜딩, 푸드 문화 탐색"}, {"id": 182, "title": "공중그네", "author": "오쿠다 히데오", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788956601021", "job": "정신과 의사('이라부') 및 서커스 공중곡예사·야구선수", "point": "특수직업 종사자들의 슬럼프와 강박을 유쾌하게 다루며 스포츠 심리학, 특수 공연예술가, 직업 스트레스 관리 탐색"}, {"id": 183, "title": "리타 헤이워드와 쇼생크 탈출", "author": "스티븐 킹", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9788960172272", "job": "은행원 출신 수감자·교도소 도서관 보조('앤디 듀프레인')", "point": "원작 소설에서 영화로 이어지는 서사 구조와 캐릭터 구축을 통해 문예창작, 시나리오 각색, 영상 콘텐츠 스토리텔링 탐색"}, {"id": 184, "title": "다빈치 코드", "author": "댄 브라운", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "소설", "isbn": "9791173830655", "job": "기호학 교수('로버트 랭던')·프랑스 사법경찰 암호해독관('소피 느뵈') ※ 큐레이터: 루브르 관장 자크 소니에르", "point": "루브르 박물관 명화와 역사 속 기호를 추적하며 미술사학, 기호학, 큐레이터·박물관 보존 전문가의 전문성 탐색"}, {"id": 185, "title": "나는 메트로폴리탄 미술관의 경비원입니다", "author": "패트릭 브링리", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788901297453", "job": "잡지사 직원 → 미술관 경비원", "point": "세계 최대 미술관에서 10년간 일하며 관찰한 예술 작품의 가치와 큐레이터, 보존과학자, 미술관 운영 인력의 세계 탐색"}, {"id": 186, "title": "PD가 말하는 PD", "author": "김민식 등", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788985989626", "job": "방송국 드라마·예능 PD", "point": "김민식 등 현직 PD들이 방송 프로그램의 기획·제작 과정, 분야별 PD의 업무와 노동 현실, 진입 준비와 필요한 역량을 소개하는 직업 안내서"}, {"id": 187, "title": "광고천재 이제석", "author": "이제석", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788956252292", "job": "광고 기획자·아트 디렉터", "point": "지방대 출신의 한계를 넘어 세계적인 광고제를 휩쓴 도전기와 공익 광고 제작 과정을 통해 시각디자인, 광고홍보학, 창의적 문제 해결력 탐색"}, {"id": 188, "title": "미술관에 간 화학자", "author": "전창림", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788997382163", "job": "화학자·미술사 융합 강연가", "point": "명화 속 안료와 재료의 과학적 원리를 풀어내며 미술품 보존과학, 화학, 학예연구(큐레이터)의 융합적 시각 탐색"}, {"id": 189, "title": "도시는 무엇으로 사는가", "author": "유현준", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788932476049", "job": "건축가 (건축학부 교수)", "point": "건축가와 도시 설계자의 시선으로 학교, 골목, 빌딩의 공간을 분석하며 건축학, 도시공학, 공간 디자인이 인간관계와 사회에 미치는 영향 탐구"}, {"id": 190, "title": "어쩌면 내가 가장 듣고 싶었던 말", "author": "정희재", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788901242057", "job": "출판 편집자·에세이스트", "point": "오랜 시간 책과 문장을 다듬어온 편집자의 시선을 통해 국어국문학, 문예창작, 출판 기획 및 에디팅 직무의 감수성 탐색"}, {"id": 191, "title": "음식과 요리", "author": "해롤드 맥기", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788962620771", "job": "식품과학자·요리 연구가", "point": "조리 과정 속 화학과 과학의 원리를 탐구하며 조리과학, 식품영양학, 외식산업 R&D 전문가 탐색"}, {"id": 192, "title": "파일럿 마스터플랜", "author": "theD마스터플랜연구소", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9791161252384 (2020) / 9791161255859 (2026)", "job": "항공기 조종사 및 항공 분야 직업군 (항공교통관제사·운항관리사·항공정비사 포함)", "point": "파일럿의 업무와 훈련·진학 준비, 안전 책임과 필요한 역량을 살펴보고 항공교통관제·운항관리·항공정비까지 항공산업 전반의 직무와 진로 탐색"}, {"id": 193, "title": "멈추지 않는 도전", "author": "박지성", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788925578002", "job": "프로 축구선수 및 스포츠 행정가", "point": "신체적 한계와 부상을 극복하고 유럽 무대에 진출한 선수 시절부터 은퇴 후 스포츠 행정·유소년 육성을 준비하는 생애를 통해 체육학, 스포츠 심리학, 스포츠 행정가 탐색"}, {"id": 194, "title": "민병훈 감독의 영화감독이 되는 길", "author": "민병훈", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788993489767", "job": "영화감독·영화 연출자 (저자 민병훈)", "point": "영화감독의 역할과 영화 감상·비평·글쓰기·촬영·제작 경험을 연결해 영화영상학·연출·시나리오·영상 콘텐츠 제작 진로와 포트폴리오 준비 탐색"}, {"id": 195, "title": "패션이란 무엇인가", "author": "정인희", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9791190118972", "job": "패션 연구자·패션디자이너·패션산업 종사자", "point": "패션의 이론·역사·환경·예술·스타일·발명·네트워크를 폭넓게 살펴보며 패션디자인·의류학·패션마케팅·문화기획 및 지속가능한 패션의 진로 탐색"}, {"id": 196, "title": "어디서 살 것인가", "author": "유현준", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788932473802", "job": "건축가 (홍익대 건축학부 교수)", "point": "학교·주택·도시 공간이 인간 심리에 미치는 영향을 분석하며 건축학, 공간디자인, 도시공학의 사회적 역할 탐구"}, {"id": 197, "title": "나의 문화유산답사기 1", "author": "유홍준", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788936472016", "job": "미술사학자 (전 문화재청장)", "point": "전국 문화유산을 답사하고 미학을 해설하는 과정을 통해 미술사학, 문화재 보존·관리, 문화관광 콘텐츠 기획 탐색"}, {"id": 198, "title": "나는 읽고 쓰고 버린다", "author": "손웅정", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9791191859836", "job": "축구 지도자·감독 (SON축구아카데미)", "point": "기본기, 자기 절제, 훈련 철학을 강조하는 지도자의 기록을 통해 체육학, 스포츠 지도자, 선수 멘탈 코칭 탐색"}, {"id": 199, "title": "인문학으로 광고하다", "author": "박웅현·강창래", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788992525633", "job": "광고 디렉터 (TBWA코리아)", "point": "인문학적 통찰을 브랜드 광고 캠페인으로 연결하는 실무를 통해 광고홍보학, 카피라이터, 크리에이티브 디렉터 탐색"}, {"id": 200, "title": "방구석 미술관", "author": "조원재", "category": "6. 예술·건축·미디어·스포츠·특수직업", "genre": "에세이", "isbn": "9788968331862", "job": "미술 교양 작가·도슨트", "point": "명화 속 화가들의 삶과 시대를 흥미롭게 풀어내며 순수미술, 미술 비평, 도슨트·문화 콘텐츠 크리에이터 직무 탐색"}];
+
+const CATEGORY_COLORS = {
+  '1. 의학·보건·생명·환경': 'linear-gradient(145deg, #115e59 0%, #0f766e 60%, #134e4a 100%)',
+  '2. 자연과학·공학·IT·데이터': 'linear-gradient(145deg, #1e3a8a 0%, #1d4ed8 65%, #172554 100%)',
+  '3. 법·경찰·행정·교육·사회': 'linear-gradient(145deg, #312e81 0%, #4338ca 65%, #1e1b4b 100%)',
+  '4. 교육·학문·문헌·출판': 'linear-gradient(145deg, #4c1d95 0%, #6d28d9 65%, #2e1065 100%)',
+  '5. 경영·경제·마케팅·창업': 'linear-gradient(145deg, #9a3412 0%, #c2410c 65%, #7c2d12 100%)',
+  '6. 예술·건축·미디어·스포츠·특수직업': 'linear-gradient(145deg, #831843 0%, #be185d 65%, #500724 100%)'
+};
+
+const COVER_VARIANTS = [
+  'linear-gradient(145deg, #0f766e, #115e59)',
+  'linear-gradient(145deg, #1e3a8a, #334155)',
+  'linear-gradient(145deg, #7f1d1d, #991b1b)',
+  'linear-gradient(145deg, #3f3f46, #18181b)',
+  'linear-gradient(145deg, #365314, #1a2e05)',
+  'linear-gradient(145deg, #78350f, #451a03)',
+  'linear-gradient(145deg, #312e81, #1e1b4b)',
+  'linear-gradient(145deg, #831843, #4a044e)'
+];
+
+const COVER_STYLES = ['cover-style-classic', 'cover-style-editorial', 'cover-style-minimal', 'cover-style-modern'];
+
+const STORAGE_KEY = 'career_reading_200_state_v1';
+const PROFILE_KEY = 'career_reading_200_student_profile_v1';
+
+let userState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+let currentCategory = 'all';
+let activeBookId = null;
+
+function initProfile() {
+  document.getElementById('studentIdInput').value = profile.studentId || '';
+  document.getElementById('studentNameInput').value = profile.studentName || '';
+  ['studentIdInput', 'studentNameInput'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      profile.studentId = document.getElementById('studentIdInput').value.trim();
+      profile.studentName = document.getElementById('studentNameInput').value.trim();
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    });
+  });
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+  updateProgressPill();
+}
+
+function getBookStatus(id) {
+  return (userState[id] && userState[id].status) ? userState[id].status : '읽기 전';
+}
+
+function getBookMemo(id) {
+  return (userState[id] && userState[id].memo) ? userState[id].memo : '';
+}
+
+function updateProgressPill() {
+  const doneCount = BOOKS.filter(b => getBookStatus(b.id) === '완독').length;
+  document.getElementById('progressPill').textContent = `완독 ${doneCount} / ${BOOKS.length}권`;
+}
+
+function collectSubmissionRecords() {
+  const sid = document.getElementById('studentIdInput').value.trim();
+  const sname = document.getElementById('studentNameInput').value.trim();
+  if (!sid || !sname) {
+    alert('상단에 학번과 이름을 먼저 입력해 주세요.');
+    return null;
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const rows = [];
+  BOOKS.forEach(b => {
+    const stObj = userState[b.id];
+    if (!stObj) return;
+    const status = stObj.status || '읽기 전';
+    const memo = (stObj.memo || '').trim();
+    if (status === '읽기 전' && !memo) return;
+    rows.push({
+      studentId: sid,
+      studentName: sname,
+      bookId: b.id,
+      category: b.category,
+      genre: b.genre,
+      title: b.title,
+      author: b.author,
+      status,
+      memo,
+      updatedAt: stObj.updatedAt || today
+    });
+  });
+  if (rows.length === 0) {
+    alert('아직 기록된 도서(읽는 중/완독 또는 탐구 메모)가 없습니다.');
+    return null;
+  }
+  return rows;
+}
+
+function csvCell(v) {
+  const s = String(v == null ? '' : v).replace(/"/g, '""');
+  return `"${s}"`;
+}
+
+function exportStudentCSV() {
+  const rows = collectSubmissionRecords();
+  if (!rows) return;
+  const headers = ['학번', '이름', '진로 계열', '장르', '도서명', '저자', '독서 상태', '나만의 탐구 주제 / 독서 메모', '최종 수정일'];
+  const lines = rows.map(r => [
+    r.studentId, r.studentName, r.category, r.genre, r.title, r.author, r.status, r.memo, r.updatedAt
+  ].map(csvCell).join(','));
+  const bom = '\uFEFF';
+  const csv = bom + [headers.map(csvCell).join(','), ...lines].join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${rows[0].studentId}_${rows[0].studentName}_리딩투커리어200_제출.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportStudentJSON() {
+  const rows = collectSubmissionRecords();
+  if (!rows) return;
+  const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${rows[0].studentId}_${rows[0].studentName}_리딩투커리어200_제출.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function initTabs() {
+  const categories = ['all', ...new Set(BOOKS.map(b => b.category))];
+  const container = document.getElementById('categoryTabs');
+  container.innerHTML = '';
+  categories.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (cat === currentCategory ? ' active' : '');
+    const label = cat === 'all' ? '전체 (200)' : `${cat} (${BOOKS.filter(b => b.category === cat).length})`;
+    btn.textContent = label;
+    btn.onclick = () => {
+      currentCategory = cat;
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      renderBooks();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function renderBooks() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const genre = document.getElementById('genreFilter').value;
+  const statusF = document.getElementById('statusFilter').value;
+
+  const filtered = BOOKS.filter(b => {
+    if (currentCategory !== 'all' && b.category !== currentCategory) return false;
+    if (genre !== 'all' && b.genre !== genre) return false;
+    const st = getBookStatus(b.id);
+    if (statusF !== 'all' && st !== statusF) return false;
+    if (q) {
+      const hay = `${b.title} ${b.author} ${b.category} ${b.job} ${b.point}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('resultCount').textContent = `총 ${filtered.length}권 표시 중`;
+  const grid = document.getElementById('bookGrid');
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty-state">조건에 맞는 도서가 없습니다. 검색어나 필터를 조정해 보세요.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(b => {
+    const bg = CATEGORY_COLORS[b.category] || COVER_VARIANTS[b.id % COVER_VARIANTS.length];
+    const styleCls = 'cover-style-editorial';
+    const st = getBookStatus(b.id);
+    const stClass = st === '완독' ? 'st-done' : (st === '읽는 중' ? 'st-reading' : 'st-before');
+    const shortAuthor = (b.author || '저자 미상').split('(')[0].split('/')[0].trim();
+    const innerContent = styleCls === 'cover-style-minimal'
+      ? `<div class="cover-inner">
+           <div class="cover-title">${b.title}</div>
+           <div class="cover-author">${shortAuthor}</div>
+         </div>`
+      : `<div class="cover-main">
+           ${styleCls === 'cover-style-modern' ? '<div class="cover-deco"></div>' : ''}
+           <div class="cover-title">${b.title}</div>
+           <div class="cover-author">${shortAuthor}</div>
+         </div>`;
+
+    return `
+      <div class="book-card" onclick="openModal(${b.id})">
+        <div class="book-stage">
+          <div class="book-cover ${styleCls}" style="background:${bg}">
+            ${styleCls === 'cover-style-classic' ? '<div class="cover-frame"></div>' : ''}
+            <div class="cover-top">
+              <span class="publisher-mark">분당고 서가</span>
+              <span class="badge">${b.genre}</span>
+            </div>
+            ${innerContent}
+            <div class="cover-obi">
+              <span class="obi-new">리딩 투 커리어</span>
+              <span class="obi-genre">#${String(b.id).padStart(3, '0')}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">${b.category}</div>
+          <div class="card-job">${b.job}</div>
+          <div class="card-footer">
+            <span>#${b.id}</span>
+            <span class="status-dot ${stClass}">${st}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openModal(id) {
+  const b = BOOKS.find(x => x.id === id);
+  if (!b) return;
+  activeBookId = id;
+  const bg = CATEGORY_COLORS[b.category] || 'linear-gradient(135deg, #475569, #334155)';
+  document.getElementById('modalHeader').style.background = bg;
+  document.getElementById('modalBadges').innerHTML = `
+    <span class="badge">${b.genre}</span>
+    <span class="badge">진로독서 200선</span>
+  `;
+  document.getElementById('modalTitle').textContent = b.title;
+  document.getElementById('modalAuthor').textContent = b.author ? `${b.author} 지음` : '';
+  document.getElementById('modalCategory').textContent = b.category;
+  document.getElementById('modalJob').textContent = b.job;
+  document.getElementById('modalPoint').textContent = b.point;
+  document.getElementById('modalMemo').value = getBookMemo(id);
+  refreshModalStatusBtns(getBookStatus(id));
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function refreshModalStatusBtns(status) {
+  document.querySelectorAll('#statusBtns .st-btn').forEach(btn => {
+    btn.className = 'st-btn';
+    const s = btn.getAttribute('data-status');
+    if (s === status) {
+      if (s === '읽기 전') btn.classList.add('active-before');
+      else if (s === '읽는 중') btn.classList.add('active-reading');
+      else if (s === '완독') btn.classList.add('active-done');
+    }
+  });
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+  activeBookId = null;
+}
+
+document.getElementById('modalClose').onclick = closeModal;
+document.getElementById('modalBackdrop').onclick = (e) => {
+  if (e.target.id === 'modalBackdrop') closeModal();
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+function ensureEntry(id) {
+  if (!userState[id]) userState[id] = {};
+  userState[id].studentId = document.getElementById('studentIdInput').value.trim();
+  userState[id].studentName = document.getElementById('studentNameInput').value.trim();
+  userState[id].updatedAt = new Date().toISOString().slice(0, 10);
+}
+
+document.querySelectorAll('#statusBtns .st-btn').forEach(btn => {
+  btn.onclick = () => {
+    if (!activeBookId) return;
+    const status = btn.getAttribute('data-status');
+    ensureEntry(activeBookId);
+    userState[activeBookId].status = status;
+    saveState();
+    refreshModalStatusBtns(status);
+    renderBooks();
+  };
+});
+
+document.getElementById('modalMemo').addEventListener('input', (e) => {
+  if (!activeBookId) return;
+  ensureEntry(activeBookId);
+  userState[activeBookId].memo = e.target.value;
+  saveState();
+});
+
+['searchInput', 'genreFilter', 'statusFilter'].forEach(id => {
+  document.getElementById(id).addEventListener('input', renderBooks);
+  document.getElementById(id).addEventListener('change', renderBooks);
+});
+
+initProfile();
+initTabs();
+updateProgressPill();
+renderBooks();
+</script>
+</body>
+</html>
